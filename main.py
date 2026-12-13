@@ -66,6 +66,11 @@ def write_atomically(out_dir: Path, text: str) -> Path:
             handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
+        # tempfile.mkstemp creates the file with mode 0600, and os.replace
+        # would preserve that. The make.fun grader reads /output as a
+        # different user and requires every output file to be mode 0644,
+        # so make the temp file world-readable before moving it into place.
+        os.chmod(tmp_path, 0o644)
         os.replace(tmp_path, dest)
     except BaseException:
         tmp_path.unlink(missing_ok=True)
