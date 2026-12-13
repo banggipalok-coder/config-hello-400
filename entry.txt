@@ -1,0 +1,1 @@
+400 lines? That's config.yaml v47 — feature flags, i18n, retries, and a rollback plan, so my one "Hello World" can fail in 12 languages, gracefully.
